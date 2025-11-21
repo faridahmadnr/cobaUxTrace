@@ -8,6 +8,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -30,6 +31,12 @@ fun ProfileScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(260.dp)
+                .clip(
+                    RoundedCornerShape(
+                        bottomStart = 24.dp,
+                        bottomEnd = 24.dp
+                    )
+                )
                 .background(
                     Brush.verticalGradient(
                         listOf(
@@ -58,6 +65,7 @@ fun ProfileScreen(
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_back),
+                    modifier = Modifier.size(120.dp),
                     contentDescription = "Back",
                     tint = Color.Unspecified
                 )
@@ -119,10 +127,11 @@ fun ProfileScreen(
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_logout),
+                modifier = Modifier.size(45.dp),
                 contentDescription = "Logout"
             )
             TextButton(onClick = onLogout) {
-                Text("Logout", fontSize = 24.sp, color =Color(0xFF040404))
+                Text("Logout", fontSize = 26.sp, color = Color(0xFF040404))
             }
         }
     }
@@ -144,7 +153,8 @@ fun ProfileCard(text: String, icon: Int) {
             Icon(
                 painter = painterResource(id = icon),
                 contentDescription = null,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(30.dp),
+                tint = Color.Unspecified
             )
             Spacer(Modifier.width(16.dp))
             Text(text, fontSize = 16.sp)
