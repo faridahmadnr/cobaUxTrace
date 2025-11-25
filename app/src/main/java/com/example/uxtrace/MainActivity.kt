@@ -30,6 +30,14 @@ import com.example.uxtrace.navigation.DrawerHeader
 import com.example.uxtrace.navigation.TestMenuItem
 import com.example.uxtrace.ui.theme.UXTraceTheme
 import kotlinx.coroutines.launch
+import com.example.uxtrace.LoginScreen
+
+
+object Routes {
+    const val LOGIN = "login_route"
+    const val DASHBOARD = "dashboard_route"
+    const val PROFILE = "profile_route"
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
