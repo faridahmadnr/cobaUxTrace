@@ -1,5 +1,6 @@
 package com.example.uxtrace.dashboard
 
+import NavigationDrawer
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,6 +26,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import android.util.Log
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.ui.geometry.Offset
+import kotlinx.coroutines.CoroutineScope
 import kotlin.math.max
 
 @Composable
@@ -182,6 +184,207 @@ fun MultiSeriesLineChart(
     }
 }
 
+//@OptIn(ExperimentalMaterial3Api::class)
+//@Composable
+//fun DashboardScreen(
+//    viewModel: DashboardViewModel = viewModel(),
+//    onGraphClick: (GraphData) -> Unit = {},
+//    onMenuClick: (String) -> Unit = {}
+//) {
+//    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+//    val scope = rememberCoroutineScope()
+//
+//    LaunchedEffect(Unit) {
+//        Log.d("DashboardScreen", "Dashboard initialized")
+//    }
+//
+//    val isLoading by remember { derivedStateOf { viewModel.isLoading } }
+//    val graphList by remember { derivedStateOf { viewModel.graphList } }
+//
+//    ModalNavigationDrawer(
+//        drawerState = drawerState,
+//        drawerContent = {
+//            ModalDrawerSheet(
+//                modifier = Modifier.width(200.dp)
+//            ) {
+//                Column(
+//                    modifier = Modifier
+//                        .fillMaxSize()
+//                        .background(
+//                            Brush.verticalGradient(
+//                                colors = listOf(Color(0xFF1565C0), Color(0xFF0D47A1))
+//                            )
+//                        )
+//                        .padding(16.dp)
+//                ) {
+//                    Text(
+//                        "UXTrace",
+//                        color = Color.White,
+//                        fontWeight = FontWeight.Bold,
+//                        fontSize = 18.sp
+//                    )
+//                    Spacer(Modifier.height(24.dp))
+//
+//                    // Menu items
+//                    listOf("Home", "Enter Page", "Stay Page", "Slide Page",
+//                           "Button Show", "Button Click", "Confirm Value", "Confirm Result").forEach { menu ->
+//                        Text(
+//                            text = menu,
+//                            color = Color.White,
+//                            modifier = Modifier
+//                                .fillMaxWidth()
+//                                .clickable {
+//                                    scope.launch {
+//                                        drawerState.close()
+//                                        onMenuClick(menu)
+//                                    }
+//                                }
+//                                .padding(vertical = 8.dp),
+//                            fontSize = 14.sp
+//                        )
+//                    }
+//
+//                    Spacer(Modifier.weight(1f))
+//
+//                    Text(
+//                        "Logout",
+//                        color = Color.White,
+//                        modifier = Modifier
+//                            .clickable {
+//                                scope.launch { drawerState.close() }
+//                            }
+//                            .padding(8.dp)
+//                    )
+//                }
+//            }
+//        }
+//    ) {
+//        Scaffold(
+//            topBar = {
+//                TopAppBar(
+//                    title = { Text("Dashboard") },
+//                    navigationIcon = {
+//                        IconButton(onClick = {
+//                            scope.launch {
+//                                if (drawerState.isClosed) {
+//                                    drawerState.open()
+//                                } else {
+//                                    drawerState.close()
+//                                }
+//                            }
+//                        }) {
+//                            Icon(Icons.Default.Menu, contentDescription = "Menu")
+//                        }
+//                    },
+//                    actions = {
+//                        Row(verticalAlignment = Alignment.CenterVertically) {
+//                            Column(horizontalAlignment = Alignment.End) {
+//                                Text(
+//                                    "Kur Jogja",
+//                                    fontWeight = FontWeight.Bold,
+//                                    fontSize = 14.sp
+//                                )
+//                                Text(
+//                                    "Admin",
+//                                    fontSize = 12.sp,
+//                                    color = Color.Gray
+//                                )
+//                            }
+//                            Spacer(Modifier.width(8.dp))
+//                            Icon(
+//                                Icons.Default.Person,
+//                                contentDescription = "Profile",
+//                                modifier = Modifier
+//                                    .size(32.dp)
+//                                    .background(Color.LightGray, RoundedCornerShape(16.dp))
+//                                    .padding(4.dp)
+//                            )
+//                        }
+//                    }
+//                )
+//            }
+//        ) { paddingValues ->
+//            Box(
+//                modifier = Modifier
+//                    .fillMaxSize()
+//                    .padding(paddingValues)
+//            ) {
+//                if (isLoading) {
+//                    Box(
+//                        modifier = Modifier.fillMaxSize(),
+//                        contentAlignment = Alignment.Center
+//                    ) {
+//                        CircularProgressIndicator()
+//                    }
+//                } else if (graphList.isEmpty()) {
+//                    Box(
+//                        modifier = Modifier.fillMaxSize(),
+//                        contentAlignment = Alignment.Center
+//                    ) {
+//                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+//                            Text("No data available", fontSize = 16.sp, color = Color.Gray)
+//                            Spacer(Modifier.height(8.dp))
+//                            Button(onClick = { viewModel.loadGraphs() }) {
+//                                Text("Retry")
+//                            }
+//                        }
+//                    }
+//                } else {
+//                    LazyColumn(
+//                        modifier = Modifier
+//                            .fillMaxSize()
+//                            .padding(16.dp),
+//                        verticalArrangement = Arrangement.spacedBy(12.dp)
+//                    ) {
+//                        items(
+//                            items = graphList,
+//                            key = { it.name }
+//                        ) { graphData ->
+//                            Card(
+//                                modifier = Modifier
+//                                    .fillMaxWidth()
+//                                    .height(200.dp) // Increase height for legend
+//                                    .clickable {
+//                                        try {
+//                                            onGraphClick(graphData)
+//                                        } catch (e: Exception) {
+//                                            Log.e("DashboardScreen", "Error clicking graph", e)
+//                                        }
+//                                    },
+//                                colors = CardDefaults.cardColors(containerColor = Color.White),
+//                                elevation = CardDefaults.cardElevation(2.dp)
+//                            ) {
+//                                Column {
+//                                    Box(
+//                                        modifier = Modifier
+//                                            .fillMaxWidth()
+//                                            .background(Color(0xFF1565C0))
+//                                            .padding(8.dp)
+//                                    ) {
+//                                        Text(
+//                                            graphData.name,
+//                                            color = Color.White,
+//                                            fontWeight = FontWeight.Bold,
+//                                            fontSize = 12.sp
+//                                        )
+//                                    }
+//
+//                                    MultiSeriesLineChart(
+//                                        graphData = graphData,
+//                                        modifier = Modifier
+//                                            .fillMaxSize()
+//                                            .padding(8.dp)
+//                                    )
+//                                }
+//                            }
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//    }
+//}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
@@ -202,59 +405,11 @@ fun DashboardScreen(
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
-            ModalDrawerSheet(
-                modifier = Modifier.width(200.dp)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(Color(0xFF1565C0), Color(0xFF0D47A1))
-                            )
-                        )
-                        .padding(16.dp)
-                ) {
-                    Text(
-                        "UXTrace",
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 18.sp
-                    )
-                    Spacer(Modifier.height(24.dp))
-                    
-                    // Menu items
-                    listOf("Home", "Enter Page", "Stay Page", "Slide Page", 
-                           "Button Show", "Button Click", "Confirm Value", "Confirm Result").forEach { menu ->
-                        Text(
-                            text = menu,
-                            color = Color.White,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { 
-                                    scope.launch { 
-                                        drawerState.close() 
-                                        onMenuClick(menu)
-                                    }
-                                }
-                                .padding(vertical = 8.dp),
-                            fontSize = 14.sp
-                        )
-                    }
-                    
-                    Spacer(Modifier.weight(1f))
-                    
-                    Text(
-                        "Logout",
-                        color = Color.White,
-                        modifier = Modifier
-                            .clickable { 
-                                scope.launch { drawerState.close() }
-                            }
-                            .padding(8.dp)
-                    )
-                }
-            }
+            NavigationDrawer(
+                drawerState = drawerState,
+                scope = scope,
+                onMenuClick = onMenuClick
+            )
         }
     ) {
         Scaffold(
@@ -262,15 +417,14 @@ fun DashboardScreen(
                 TopAppBar(
                     title = { Text("Dashboard") },
                     navigationIcon = {
-                        IconButton(onClick = { 
-                            scope.launch { 
-                                if (drawerState.isClosed) {
-                                    drawerState.open()
-                                } else {
-                                    drawerState.close()
+                        IconButton(
+                            onClick = {
+                                scope.launch {
+                                    if (drawerState.isClosed) drawerState.open()
+                                    else drawerState.close()
                                 }
                             }
-                        }) {
+                        ) {
                             Icon(Icons.Default.Menu, contentDescription = "Menu")
                         }
                     },
@@ -283,7 +437,7 @@ fun DashboardScreen(
                                     fontSize = 14.sp
                                 )
                                 Text(
-                                    "Admin", 
+                                    "Admin",
                                     fontSize = 12.sp,
                                     color = Color.Gray
                                 )
@@ -307,72 +461,88 @@ fun DashboardScreen(
                     .fillMaxSize()
                     .padding(paddingValues)
             ) {
-                if (isLoading) {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator()
+                when {
+                    isLoading -> {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator()
+                        }
                     }
-                } else if (graphList.isEmpty()) {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("No data available", fontSize = 16.sp, color = Color.Gray)
-                            Spacer(Modifier.height(8.dp))
-                            Button(onClick = { viewModel.loadGraphs() }) {
-                                Text("Retry")
+
+                    graphList.isEmpty() -> {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    "No data available",
+                                    fontSize = 16.sp,
+                                    color = Color.Gray
+                                )
+                                Spacer(Modifier.height(8.dp))
+                                Button(
+                                    onClick = { viewModel.loadGraphs() }
+                                ) {
+                                    Text("Retry")
+                                }
                             }
                         }
                     }
-                } else {
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        items(
-                            items = graphList,
-                            key = { it.name }
-                        ) { graphData ->
-                            Card(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(200.dp) // Increase height for legend
-                                    .clickable { 
-                                        try {
-                                            onGraphClick(graphData)
-                                        } catch (e: Exception) {
-                                            Log.e("DashboardScreen", "Error clicking graph", e)
+
+                    else -> {
+                        LazyColumn(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(
+                                items = graphList,
+                                key = { it.name }
+                            ) { graphData ->
+                                Card(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(200.dp)
+                                        .clickable {
+                                            try {
+                                                onGraphClick(graphData)
+                                            } catch (e: Exception) {
+                                                Log.e(
+                                                    "DashboardScreen",
+                                                    "Error clicking graph",
+                                                    e
+                                                )
+                                            }
+                                        },
+                                    colors = CardDefaults.cardColors(containerColor = Color.White),
+                                    elevation = CardDefaults.cardElevation(2.dp)
+                                ) {
+                                    Column {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .background(Color(0xFF1565C0))
+                                                .padding(8.dp)
+                                        ) {
+                                            Text(
+                                                graphData.name,
+                                                color = Color.White,
+                                                fontWeight = FontWeight.Bold,
+                                                fontSize = 12.sp
+                                            )
                                         }
-                                    },
-                                colors = CardDefaults.cardColors(containerColor = Color.White),
-                                elevation = CardDefaults.cardElevation(2.dp)
-                            ) {
-                                Column {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .background(Color(0xFF1565C0))
-                                            .padding(8.dp)
-                                    ) {
-                                        Text(
-                                            graphData.name,
-                                            color = Color.White,
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 12.sp
+
+                                        MultiSeriesLineChart(
+                                            graphData = graphData,
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .padding(8.dp)
                                         )
                                     }
-                                    
-                                    MultiSeriesLineChart(
-                                        graphData = graphData,
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .padding(8.dp)
-                                    )
                                 }
                             }
                         }
@@ -382,6 +552,7 @@ fun DashboardScreen(
         }
     }
 }
+
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 720)
 @Composable

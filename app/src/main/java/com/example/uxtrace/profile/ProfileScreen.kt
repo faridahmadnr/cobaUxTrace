@@ -67,7 +67,7 @@ fun ProfileScreen(
                     painter = painterResource(id = R.drawable.ic_back),
                     modifier = Modifier.size(120.dp),
                     contentDescription = "Back",
-                    tint = Color.Unspecified
+                    tint = Color.Unspecified,
                 )
             }
 

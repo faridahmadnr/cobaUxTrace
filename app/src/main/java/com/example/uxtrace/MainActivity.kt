@@ -25,12 +25,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.uxtrace.navigation.AppBar
-import com.example.uxtrace.navigation.DrawerBody
-import com.example.uxtrace.navigation.DrawerHeader
 import com.example.uxtrace.navigation.TestMenuItem
 import com.example.uxtrace.ui.theme.UXTraceTheme
 import kotlinx.coroutines.launch
 import com.example.uxtrace.login.LoginViewModel
+import com.example.uxtrace.navigation.MainAppNavigation
 
 //ummbh
 class MainActivity : ComponentActivity() {
@@ -40,6 +39,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             UXTraceTheme {
                 MainAppNavigation()
+            }
+        }
+    }
+}
 
 
  // IJIN COMMENT DL YAPP.....
@@ -177,8 +180,8 @@ class MainActivity : ComponentActivity() {
 //                        Text("Dashboard Preview Screen")
 //                    }
 //                }
-            }
-        }
-    }
-}
+//            }
+//        }
+//    }
+//}
 
