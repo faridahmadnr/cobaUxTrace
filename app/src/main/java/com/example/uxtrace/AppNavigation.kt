@@ -7,6 +7,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.uxtrace.login.SplashScreen
+import com.example.uxtrace.dashboard.DashboardScreen
+import com.example.uxtrace.dashboard.DashboardViewModel
 
 // biar rapih, navigasinya semua di sini aja yaaa... jangan lupa daftarin routes nyaa !!
 
@@ -48,7 +50,15 @@ fun MainAppNavigation() {
         }
 
         composable(ROUTES.DASHBOARD) {
-            Text("dashboard")
+            DashboardScreen(
+                viewModel = viewModel<DashboardViewModel>(),
+                onGraphClick = { graphData ->
+                    // Handle graph click if needed
+                },
+                onMenuClick = { menuItem ->
+                    // Handle menu click if needed
+                }
+            )
         }
     }
 }
