@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="24">
+
+    <!-- Outer rounded card -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M3,5c0,-1.5 1.2,-3 2.8,-3H22c1.6,0 2.8,1.5 2.8,3v14c0,1.5 -1.2,3 -2.8,3H5.8c-1.6,0 -2.8,-1.5 -2.8,-3V5z"/>
+
+    <!-- Inner white area -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M5,7c0,-1 1,-2 2,-2H21c1,0 2,1 2,2v10c0,1 -1,2 -2,2H7c-1,0 -2,-1 -2,-2V7z"/>
+
+    <!-- User circle -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M11,12.2a2.2,2.2 0 1,0 0,-4.4a2.2,2.2 0 1,0 0,4.4z"/>
+
+    <!-- User shoulders (shifted upward so not hidden) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M7.2,15.2c0,-1.6 2.4,-2.6 4,-2.6s4,1 4,2.6v1H7.2v-1z"/>
+
+    <!-- Longer text line 1 -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M16.5,10h6v1.2h-6z"/>
+
+    <!-- Longer text line 2 -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M16.5,13h6v1.2h-6z"/>
+</vector>
+
